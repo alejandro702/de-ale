@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ❤️</title>
+  <!-- Enlace al archivo CSS separado -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Para el amor de mi vida ❤️</h1>
+  <p class="subtitulo">Hice este pequeño rincón para recordarte cuánto te quiero.</p>
+
+  <!-- SECCIÓN DE LA CARTA -->
+  <div class="carta-container">
+    <button class="btn-abrir" id="btnAbrir">Abrir mi cartita 💌</button>
+
+    <div class="carta" id="carta">
+      <h2>Mi gatita</h2>
+      <p>
+       Este en mi pocos detalles que puede llegar a ser 
+       algo con mucho cariño dirigido hacia la persona 
+       que quiero 
+      </p>
+      <p>
+        Que el co el tiempo llegue a amar pero como el mar
+        vi la orilla y quise nadar en tu alma en tus sentimientos
+        y ver que tenia a una persona muy importante para mi vida
+        como alguna ves dijiste el amor es algo efimero en el mundo 
+        mas no en mi mundo que eres tu y Feliz navidad
+      </p>
+      <div class="firma">Con todo mi amor, <br> tu ale❤️</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN DEL CARRUSEL -->
+  <div class="carrusel-wrapper">
+    <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+    <button class="nav-btn next" id="nextBtn">&#10095;</button>
+
+    <div class="carrusel-viewport">
+      <div class="carrusel-track" id="track">
+  <div class="slide">
+    <img src="imagen1.jpg" alt="Recuerdo 1">
+    <p class="caption">recuerdos que ame pasar a tu lado ✨</p>
+  </div>
+  <div class="slide">
+    <img src="imagen2.jpg" alt="Recuerdo 2">
+    <p class="caption">el pensar en tener mi princesa💕</p>
+  </div>
+  <div class="slide">
+    <img src="imagen3.jpg" alt="Recuerdo 3">
+    <p class="caption">un reencuentro lleno de un querer🌹</p>
+  </div>
+</div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <script>
+    // Lógica para abrir/cerrar la carta
+    const btnAbrir = document.getElementById('btnAbrir');
+    const carta = document.getElementById('carta');
+
+    btnAbrir.addEventListener('click', () => {
+      carta.classList.toggle('abierta');
+      btnAbrir.textContent = carta.classList.contains('abierta')
+        ? 'Cerrar cartita 💌'
+        : 'Abrir mi cartita 💌';
+    });
+
+   
+    const track = document.getElementById('track');
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dots');
+
+    let index = 0;
+
+    // Crear puntitos indicadores
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    function goToSlide(i) {
+      index = i;
+      updateCarousel();
+    }
+
+    nextBtn.addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      updateCarousel();
+    });
+
+    
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      updateCarousel();
+    }, 5000);
+  </script>
+
+</body>
+</html>
